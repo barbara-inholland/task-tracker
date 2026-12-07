@@ -6,7 +6,7 @@
   "type": "module",
   "scripts": {
     "hello": "echo Hello from npm",
-    "build": "tsc",
+    "build": "npx tsc",
     "start": "node dist/main.js",
     "watch": "tsc --watch"
   },
