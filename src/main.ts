@@ -184,6 +184,10 @@ function taskExists(title: string): boolean {
     return tasks.includes(title);
 }
 
+function getTaskCount(): number {
+    return tasks.length;
+}
+
 function addTask(title: string): void {
     const cleanTitle = title.trim();
 
@@ -210,3 +214,7 @@ addTask("Learn React");
 addTask("");
 addTask("   ");
 addTask("  Learn Python  ");
+addTask("Learn Git")
+
+const totalTasks = getTaskCount();
+console.log(`Total tasks: ${totalTasks}`);
