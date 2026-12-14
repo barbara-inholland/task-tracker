@@ -179,13 +179,29 @@ const tasks: string[] = [];
 // ========================================
 // Functions
 // ========================================
+//
 
+// Does the task exist, true of false
 function taskExists(title: string): boolean {
     return tasks.includes(title);
 }
 
-function getTaskCount(): number {
-    return tasks.length;
+// This function will create a new array, so it doesn't change the task list.
+// Query is in this case is to search for string. lowerQuery is the search term.
+function searchTasks(query: string): string[] {
+    const lowerQuery = query.toLowerCase();
+// Filter looks al all tasks. task.toLowerCase puts everything in small letters and includes(lowerQuery) looks is the searchterm is a part of it.
+    return tasks.filter((task) => task.toLowerCase().includes(lowerQuery));
+}
+
+// [...tasks] creates a new array with the same elements], sort() will sort the output (the new array - this is just output, not a new list), not influence the original array/task list.
+function getSortedTasks(): string[] {
+    return [...tasks].sort();
+}
+
+// Return the number of tasks that are in tasks and put them in getTaskCount
+function getTaskCount(list: string[] = tasks): number {
+    return list.length;
 }
 
 function addTask(title: string): void {
@@ -193,17 +209,45 @@ function addTask(title: string): void {
 
     if (cleanTitle === "") {
         console.log("Task title cannot be empty!");
-        return;
+        return; // Stops function
     }
 
     if (taskExists(cleanTitle)) {
         console.log("Task already exists!");
-        return;
+        return; // Stops function
     }
 
     tasks.push(cleanTitle);
     console.log(`Task added: ${cleanTitle}`);
 }
+// Clear/remove all elements from tasks
+function clearTasks(): void {
+    tasks.splice(0, tasks.length);
+    console.log("All tasks removed!");
+}
+
+function displayTasks(list: string[] = tasks): void {
+    console.log("================================");
+    console.log("          TASK TRACKER");
+    console.log("================================");
+
+    if (list.length === 0) {
+        console.log("No tasks available.");
+    } else {
+        list.forEach((task, index) => {
+            console.log(`${index + 1}. ${task}`);
+        });
+    }
+
+    console.log("--------------------------------");
+    console.log(`Total tasks: ${getTaskCount(list)}`);
+    console.log("================================");
+}
+
+function createBackup(list: string[] = tasks): string[] {
+    return [...list];
+}
+
 
 // ========================================
 // Application
@@ -214,7 +258,48 @@ addTask("Learn React");
 addTask("");
 addTask("   ");
 addTask("  Learn Python  ");
-addTask("Learn Git")
+addTask("Learn Git");
 
+/*
+console.log ("===============getTaskCount===============");
 const totalTasks = getTaskCount();
 console.log(`Total tasks: ${totalTasks}`);
+console.log();
+
+console.log ("===============searchTasks===============");
+console.log(searchTasks("learn"));
+console.log(searchTasks("LEARN"));
+console.log(searchTasks("css"));
+console.log(searchTasks("something"));
+console.log();
+
+console.log ("===============Tasklist===============");
+console.log(tasks);
+console.log();
+
+console.log ("===============getSortedTasks===============");
+console.log("Original tasks:", tasks);
+console.log("Sorted tasks:", getSortedTasks());
+console.log("Original tasks after sorting:", tasks);
+*/
+
+// Create task overview (layout)
+/*
+displayTasks();
+displayTasks(searchTasks("learn"));
+displayTasks(getSortedTasks()); */
+
+// Create backup list 
+/* const backupTasks = createBackup();
+backupTasks.push("Backup task");
+
+console.log("Original tasks:", tasks);
+console.log("Backup tasks:", backupTasks);
+*/
+
+// 
+clearTasks();
+displayTasks();
+
+addTask("Learn Studying");
+displayTasks();
