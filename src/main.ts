@@ -113,7 +113,7 @@ console.log(`--------------------------------
 Total tasks: ${tasks.length}
 ================================`)
 
--*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-* OPDRACHT 8 - nog afmnaken
+-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-* OPDRACHT 8 
 
 
 
@@ -166,9 +166,57 @@ console.log("Total backup tasks:", backupTasks.length);
 -*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-* 
 Thu 10th of December 2026
 
- */
+ 
+/*
+console.log ("===============getTaskCount===============");
+const totalTasks = getTaskCount();
+console.log(`Total tasks: ${totalTasks}`);
+console.log();
+
+console.log ("===============searchTasks===============");
+console.log(searchTasks("learn"));
+console.log(searchTasks("LEARN"));
+console.log(searchTasks("css"));
+console.log(searchTasks("something"));
+console.log();
+
+console.log ("===============Tasklist===============");
+console.log(tasks);
+console.log();
+
+console.log ("===============getSortedTasks===============");
+console.log("Original tasks:", tasks);
+console.log("Sorted tasks:", getSortedTasks());
+console.log("Original tasks after sorting:", tasks);
+*/
+
+// Create task overview (layout)
+/*
+displayTasks();
+displayTasks(searchTasks("learn"));
+displayTasks(getSortedTasks()); */
+
+// Create backup list 
+/* const backupTasks = createBackup();
+backupTasks.push("Backup task");
+
+console.log("Original tasks:", tasks);
+console.log("Backup tasks:", backupTasks);
 
 
+// 
+clearTasks();
+displayTasks();
+
+addTask("Learn Studying");
+displayTasks();
+
+
+-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-* 
+-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*
+-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-* 
+Fri 11th of December 2026
+*/
 
 // ========================================
 // Data
@@ -254,52 +302,6 @@ function createBackup(list: string[] = tasks): string[] {
 // ========================================
 
 addTask("Learn React");
-addTask("Learn React");
-addTask("");
-addTask("   ");
-addTask("  Learn Python  ");
+addTask("Learn Python");
 addTask("Learn Git");
 
-/*
-console.log ("===============getTaskCount===============");
-const totalTasks = getTaskCount();
-console.log(`Total tasks: ${totalTasks}`);
-console.log();
-
-console.log ("===============searchTasks===============");
-console.log(searchTasks("learn"));
-console.log(searchTasks("LEARN"));
-console.log(searchTasks("css"));
-console.log(searchTasks("something"));
-console.log();
-
-console.log ("===============Tasklist===============");
-console.log(tasks);
-console.log();
-
-console.log ("===============getSortedTasks===============");
-console.log("Original tasks:", tasks);
-console.log("Sorted tasks:", getSortedTasks());
-console.log("Original tasks after sorting:", tasks);
-*/
-
-// Create task overview (layout)
-/*
-displayTasks();
-displayTasks(searchTasks("learn"));
-displayTasks(getSortedTasks()); */
-
-// Create backup list 
-/* const backupTasks = createBackup();
-backupTasks.push("Backup task");
-
-console.log("Original tasks:", tasks);
-console.log("Backup tasks:", backupTasks);
-*/
-
-// 
-clearTasks();
-displayTasks();
-
-addTask("Learn Studying");
-displayTasks();
