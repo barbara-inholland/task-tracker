@@ -318,31 +318,11 @@ const priorityLabels: Record<Priority, string> = {
     3: "High",
 };
 
-
+//
 // ========================================
 // Functions
 // ========================================
 //
-/*
-// This function will create a new array, so it doesn't change the task list.
-// Query is in this case is to search for string. lowerQuery is the search term.
-function searchTasks(query: string): string[] {
-    const lowerQuery = query.toLowerCase();
-// Filter looks al all tasks. task.toLowerCase puts everything in small letters and includes(lowerQuery) looks is the searchterm is a part of it.
-    return tasks.filter((task) => task.toLowerCase().includes(lowerQuery));
-}
-
-// [...tasks] creates a new array with the same elements], sort() will sort the output (the new array - this is just output, not a new list), not influence the original array/task list.
-function getSortedTasks(): string[] {
-    return [...tasks].sort();
-}
-
-// Return the number of tasks that are in tasks and put them in getTaskCount
-function getTaskCount(list: string[] = tasks): number {
-    return list.length;
-}
-*/
-
 function addTask(
    // Create one complete Task object and store it in a constant
     title: string,
@@ -385,42 +365,23 @@ function addTask(
         console.log(`Task added: ${task.title}`);
         return task;
     }
-/*
-// Clear/remove all elements from tasks
-function clearTasks(): void {
-    tasks.splice(0, tasks.length);
-    console.log("All tasks removed!");
-}
 
-function displayTasks(list: string[] = tasks): void {
-    console.log("================================");
-    console.log("          TASK TRACKER");
-    console.log("================================");
-
-    if (list.length === 0) {
-        console.log("No tasks available.");
-    } else {
-        list.forEach((task, index) => {
-            console.log(`${index + 1}. ${task}`);
-        });
+    function getTasks(): Task[] {
+    // return the whole array of tasks
+    return tasks;
     }
 
-    console.log("--------------------------------");
-    console.log(`Total tasks: ${getTaskCount(list)}`);
-    console.log("================================");
-}
-
-function createBackup(list: string[] = tasks): string[] {
-    return [...list];
-}
-
-function getPriorityLabel(priority: Priority): string {
-    return priorityLabels[priority];
-}
-*/
+    function getTaskById(id: string): Task | undefined {
+        // find returns the first task whose id matches, or undefined if none does
+        return tasks.find((task) => task.id === id);
+    }
+    
+   
+//
 // ========================================
 // Application
 // ========================================
+//
 
 addTask("Learn TypeScript", 3, 60, "Practice TypeScript fundamentals");
 addTask("Practice CSS", 2, 45);
@@ -430,3 +391,17 @@ addTask("", 2, 30);
 addTask("   ", 2, 30);
 addTask("Invalid priority", 5, 30);
 addTask("Invalid time", 2, -10);
+
+// Save the returned task, so we can use its id later
+const firstTask = addTask("Learn TypeScript", 3, 60, "Practice TypeScript fundamentals");
+
+// Test with an id that exists: use the id of the task we just added
+if (firstTask) {
+    console.log(getTaskById(firstTask.id)); // should print the task object
+}
+
+console.log("Test: Does is show as undefined if we add an incorrect task ID?");
+console.log(getTaskById("ID-DOES-NOT-EXIST")); // should print undefined
+
+console.log("How many tasks were added:");
+console.log(getTasks().length); 
