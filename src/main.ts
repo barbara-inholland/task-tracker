@@ -292,65 +292,66 @@ function getPriorityLabel(priority: Priority): string {
 -*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-* 
 Fri 11th of December 2026
 */
-
 // ========================================
 // Data
 // ========================================
 type Task = {
-        id: string;
-        title: string;
-        description?: string;
-        priority: number;
-        isCompleted: boolean;
-        estimatedMinutes: number;
-        spentMinutes: number;
-        createdAt: string;
+    id: string;
+    title: string;
+    description?: string;
+    priority: number;
+    isCompleted: boolean;
+    estimatedMinutes: number;
+    spentMinutes: number;
+    createdAt: string;
 };
 
 type Priority = 1 | 2 | 3;
 
+// The list that stores all tasks
+const taskList: Task[] = [];
 
-const tasks: Task[] = [];
-
+// Maps a priority number to a readable label
 const priorityLabels: Record<Priority, string> = {
     1: "Low",
     2: "Medium",
     3: "High",
 };
 
-//
 // ========================================
 // Functions
 // ========================================
-//
+
+// Creates a new task, checks the input, adds it to taskList and returns it
 function addTask(
-   // Create one complete Task object and store it in a constant
     title: string,
     priority: number,
     estimatedMinutes: number,
     description?: string
-    ): Task | undefined {
-        
-        // Remove spaces at the start and end of the title
-        const cleanTitle = title.trim();
+): Task | undefined {
+    // Remove spaces at the start and end of the title
+    const cleanTitle = title.trim();
 
-        // Stop if the title is empty
-        if (cleanTitle === "") {
-            console.log("Task title cannot be empty!");
-            return undefined;
-        }
-        
-        if (priority !== 1 && priority !== 2 && priority !== 3) {
-            console.log("Invalid priority: priority must be 1, 2 or 3.");
-            return undefined;
-        }
+    // Stop if the title is empty
+    if (cleanTitle === "") {
+        console.log("Task title cannot be empty!");
+        return undefined;
+    }
 
-        if (!Number.isFinite(estimatedMinutes) || estimatedMinutes <= 0) {
-            console.log("Invalid estimated time: estimated time must be a greater number than 0.");
-            return undefined;
-        }
+    // Stop if the priority is not 1, 2 or 3
+    if (priority !== 1 && priority !== 2 && priority !== 3) {
+        console.log("Invalid priority: priority must be 1, 2 or 3.");
+        return undefined;
+    }
 
-        const task: Task = {
+    // Stop if the estimated time is not a number greater than 0
+    if (!Number.isFinite(estimatedMinutes) || estimatedMinutes <= 0) {
+        console.log("Invalid estimated time: estimated time must be a greater number than 0.");
+        return undefined;
+    }
+
+    // Create one complete Task object and store it in a constant
+    const newTask: Task = {
         id: crypto.randomUUID(),
         title: cleanTitle,
         description: description,
@@ -359,29 +360,27 @@ function addTask(
         estimatedMinutes: estimatedMinutes,
         spentMinutes: 0,
         createdAt: new Date().toISOString(),
-        };
+    };
 
-        tasks.push(task);
-        console.log(`Task added: ${task.title}`);
-        return task;
-    }
+    taskList.push(newTask);
+    console.log(`Task added: ${newTask.title}`);
+    return newTask;
+}
 
-    function getTasks(): Task[] {
-    // return the whole array of tasks
-    return tasks;
-    }
+// Returns the whole list of tasks
+function getTasks(): Task[] {
+    return taskList;
+}
 
-    function getTaskById(id: string): Task | undefined {
-        // find returns the first task whose id matches, or undefined if none does
-        return tasks.find((task) => task.id === id);
-    }
-    
-   
-//
+// Finds the first task with a matching id, or undefined if none exists
+function getTaskById(id: string): Task | undefined {
+    // find checks each task in the list; currentTask is the task being checked right now
+    return taskList.find((currentTask) => currentTask.id === id);
+}
+
 // ========================================
 // Application
 // ========================================
-//
 
 addTask("Learn TypeScript", 3, 60, "Practice TypeScript fundamentals");
 addTask("Practice CSS", 2, 45);
@@ -400,8 +399,8 @@ if (firstTask) {
     console.log(getTaskById(firstTask.id)); // should print the task object
 }
 
-console.log("Test: Does is show as undefined if we add an incorrect task ID?");
+console.log("Test: Does it show undefined if we use an incorrect task ID?");
 console.log(getTaskById("ID-DOES-NOT-EXIST")); // should print undefined
 
 console.log("How many tasks were added:");
-console.log(getTasks().length); 
+console.log(getTasks().length);
