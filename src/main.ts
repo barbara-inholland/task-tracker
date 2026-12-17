@@ -378,6 +378,53 @@ function getTaskById(id: string): Task | undefined {
     return taskList.find((currentTask) => currentTask.id === id);
 }
 
+function updateTask(
+    id: string,
+    title: string,
+    priority: number,
+    estimatedMinutes: number,
+    description?: string
+    ): void {
+   
+    // Find the task we want to change
+    const taskToUpdate = getTaskById(id);
+
+    // Stop if no task has this id
+    if (taskToUpdate === undefined) {
+        console.log("Task not found!");
+        return;
+    }
+
+    const cleanTitle = title.trim();
+        if (cleanTitle === "") {
+        console.log("Task title cannot be empty!");
+        return ;
+        }
+
+    // Description doesn't need to be checked as it's optional and can be overwritten in the process when other properties are updated (conform task).
+
+    // Stop if the priority is not 1, 2 or 3
+    if (priority !== 1 && priority !== 2 && priority !== 3) {
+        console.log("Invalid priority: priority must be 1, 2 or 3.");
+        return ;
+    }
+
+    // Stop if the estimated time is not a number greater than 0
+    if (!Number.isFinite(estimatedMinutes) || estimatedMinutes <= 0) {
+        console.log("Invalid estimated time: estimated time must be a greater number than 0.");
+        return ;
+    }
+
+   // Update only the properties that may change
+taskToUpdate.title = cleanTitle;
+taskToUpdate.description = description;
+taskToUpdate.priority = priority;
+taskToUpdate.estimatedMinutes = estimatedMinutes;
+
+console.log(`Task updated: ${taskToUpdate.title}`); 
+  
+}
+
 // ========================================
 // Application
 // ========================================
@@ -404,3 +451,14 @@ console.log(getTaskById("ID-DOES-NOT-EXIST")); // should print undefined
 
 console.log("How many tasks were added:");
 console.log(getTasks().length);
+
+
+//Test update task
+if (firstTask) {
+    updateTask(firstTask.id, "Learn TypeScript deeply", 2, 90);
+    updateTask(firstTask.id, "", 1, 30);            // should print "Task title cannot be empty!"
+    updateTask("ID-DOES-NOT-EXIST", "Test", 1, 30); // should print "Task not found!"
+    console.log(getTaskById(firstTask.id)); // title, priority and estimatedMinutes should be changed
+}
+
+
